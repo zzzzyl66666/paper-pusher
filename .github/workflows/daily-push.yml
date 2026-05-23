@@ -2,8 +2,8 @@ name: 每日论文推送
 
 on:
   schedule:
-    # 北京时间每天早上 8:00 (UTC 0:00)
-    - cron: "0 0 * * *"
+    # 北京时间每天凌晨 2:25 (UTC 18:25)
+    - cron: "25 18 * * *"
   workflow_dispatch:  # 允许手动触发测试
 
 jobs:
