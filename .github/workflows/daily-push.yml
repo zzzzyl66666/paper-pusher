@@ -1,0 +1,38 @@
+name: 每日论文推送
+
+on:
+  schedule:
+    # 北京时间每天早上 8:00 (UTC 0:00)
+    - cron: "0 0 * * *"
+  workflow_dispatch:  # 允许手动触发测试
+
+jobs:
+  push-paper:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Restore progress
+        uses: actions/cache/restore@v4
+        with:
+          path: .progress
+          key: paper-progress-${{ github.run_id }}
+          restore-keys: |
+            paper-progress-
+
+      - name: Push paper
+        env:
+          PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
+        run: python push_paper.py
+
+      - name: Save progress
+        uses: actions/cache/save@v4
+        with:
+          path: .progress
+          key: paper-progress-${{ github.run_id }}

@@ -1,0 +1,94 @@
+[
+  {
+    "day": 1,
+    "title": "Real-DRL: Teach and Learn in Reality",
+    "arxiv": "2511.00112",
+    "url": "https://arxiv.org/abs/2511.00112",
+    "tag": "安全RL控制",
+    "why": "三层架构 (PHY-Teacher / DRL-Student / Trigger) 与你的 LQR+RL+safety gate 高度同构",
+    "read": "Section III Method + Section IV safety-informed sampling + Section V real quadruped experiments",
+    "questions": [
+      "PHY-Teacher 在你的平台上可以是什么（LQR controller？）",
+      "Trigger 切换逻辑与你的 safety gate 有哪些可类比之处",
+      "safety-informed batch sampling 能否用于你的 bounded RL 训练数据采集"
+    ]
+  },
+  {
+    "day": 2,
+    "title": "ProxFly: Residual RL for Close Proximity Quadcopter Flight",
+    "arxiv": "2409.13193",
+    "url": "https://arxiv.org/abs/2409.13193",
+    "tag": "残差RL",
+    "why": "经典 residual RL 在真实硬件上的完整案例，ICRA 2025",
+    "read": "Section III residual module design + Section IV domain randomization + Section V real flight experiments",
+    "questions": [
+      "residual RL module 的设计与你的 channel scheduling 有何异同",
+      "domain randomization 能否替代你的 system identification 流程"
+    ]
+  },
+  {
+    "day": 3,
+    "title": "Robotic World Model (RWM): A Neural Network Simulator for Robust Policy Optimization",
+    "arxiv": "2501.10100",
+    "url": "https://arxiv.org/abs/2501.10100",
+    "tag": "World Model",
+    "why": "ETH Hutter 组，dual-autoregressive world model + zero-shot ANYmal D 部署",
+    "read": "Section III dual-autoregressive + Section IV MBPO-PPO + Figure 1",
+    "questions": [
+      "dual-autoregressive 机制与你的 GRU prediction 有何异同",
+      "MBPO-PPO 训练范式能否迁移到你的二自由度平台"
+    ]
+  },
+  {
+    "day": 4,
+    "title": "ReDRAW: Adapting World Models with Latent-State Dynamics Residuals",
+    "arxiv": "2504.02252",
+    "url": "https://arxiv.org/abs/2504.02252",
+    "tag": "World Model",
+    "why": "latent space dynamics residual 校正 sim-to-real，直接对应你的 world model 路线",
+    "read": "Section III DRAW architecture + Figure 1 calibration pipeline",
+    "questions": [
+      "latent residual 校正能否替代你当前的 sim-to-real 适配方法",
+      "pretrain-sim + freeze + learn-residual 范式在你的平台上是否可行"
+    ]
+  },
+  {
+    "day": 5,
+    "title": "AgriGS-SLAM: Orchard Mapping Across Seasons via Multi-View Gaussian Splatting SLAM",
+    "arxiv": "2510.26358",
+    "url": "https://arxiv.org/abs/2510.26358",
+    "tag": "农业三维重建",
+    "why": "首个户外 multi-camera 3DGS-SLAM，跨季节果园验证，开源",
+    "read": "Section III ∇Mapping & ∇Localization + Section IV Multi-Camera + Figure 2 sensor setup",
+    "questions": [
+      "multi-camera batch rasterization 能否借鉴到 OSCAR 项目",
+      "跨季节 evaluation protocol 能否用于你的草地重建评估"
+    ]
+  },
+  {
+    "day": 6,
+    "title": "Dream to Fly: Model-Based RL for Vision-Based Agile Drone Flight",
+    "arxiv": "2501.14377",
+    "url": "https://arxiv.org/abs/2501.14377",
+    "tag": "无人机World Model",
+    "why": "DreamerV3 端到端 pixel→control，零样本 sim-to-real 部署",
+    "read": "Section III DreamerV3 adaptation + Section IV experiments",
+    "questions": [
+      "world model for pixel→control 能否与你的视觉伺服结合",
+      "RSSM 架构与你的 GRU+world model 有何互补"
+    ]
+  },
+  {
+    "day": 7,
+    "title": "VLA-R1: Enhancing Reasoning in Vision-Language-Action Models",
+    "arxiv": "2510.01623",
+    "url": "https://arxiv.org/abs/2510.01623",
+    "tag": "VLA推理",
+    "why": "CoT+GRPO 训练 VLA，RLVR 三类可验证奖励设计",
+    "read": "Section III CoT+GRPO training + Section IV RLVR rewards",
+    "questions": [
+      "RLVR 的 reward 设计思路对你的 bounded RL 有何启发",
+      "reasoning-before-acting 范式能否融入你的 safety gate"
+    ]
+  }
+]
